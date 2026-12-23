@@ -37,7 +37,7 @@ tokio = { version = "1.53.3", default-features = false, features = [
 aho-corasick = "1.1.5"
 # JSON for the API, the vault export and the settings patch. `preserve_order` keeps the fields of an
 # API reply in the order the docs list them; `float_roundtrip` keeps numbers exact through the proxy.
-serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
 # Embeds app/assets/piikey.ico as the exe icon resource (rc.exe or llvm-rc from the Windows SDK):
 # it finds the SDK tools itself and adds no manifest of its own.
 embed-resource = "3.0.12"
@@ -101,7 +101,9 @@ http-body-util = "0.1.5"
 # Document formats.
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 quick-xml = "0.42.0"
-lopdf = "0.46.0"
+# Only reading text out of PDFs: the default `chrono-clock` (PDF dates) stays off, because chrono is
+# unmaintained (RUSTSEC-2026-0543).
+lopdf = { version = "0.46.0", default-features = false, features = ["rayon"] }
 mail-parser = "0.11.9"
 cfb = "0.15.0"
 lexopt = "0.3.2"
